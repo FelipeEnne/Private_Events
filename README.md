@@ -133,6 +133,37 @@ yarn build:css --watch
 
 Then, go to [http://localhost:3000](http://localhost:3000)
 
+## Tests and Security Audits
+
+Run the RSpec suite and Rails tests with:
+
+```Shell
+bundle exec rspec
+bin/rails test
+```
+
+Build the JavaScript and CSS assets with:
+
+```Shell
+yarn build
+yarn build:css
+```
+
+Check Ruby dependencies and the Rails application for known security issues with:
+
+```Shell
+bundle exec bundler-audit check
+bundle exec brakeman -q
+```
+
+Check JavaScript dependencies with:
+
+```Shell
+yarn audit --groups dependencies
+```
+
+Keep `Gemfile.lock` and `yarn.lock` in sync with dependency changes, and prefer targeted compatible updates when addressing advisories.
+
 ### Production / Heroku
 
 For production deploys, set `RAILS_MASTER_KEY` in the environment and use Ruby + Node buildpacks. Asset compilation runs automatically via `rails assets:precompile`.
